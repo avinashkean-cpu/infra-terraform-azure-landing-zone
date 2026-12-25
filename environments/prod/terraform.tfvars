@@ -3,6 +3,11 @@ rgs = {
     name     = "rg-chor-prod"
     location = "centralindia"
   }
+
+rg2 = {
+  name     = "rg-chor-prod-new"
+  location = "centralindia"
+}
 }
 
 vnets = {
