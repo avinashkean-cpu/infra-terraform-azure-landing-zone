@@ -9,6 +9,7 @@ on:
       - "environments/prod/**"
       - "modules/**"
       - ".github/workflows/terraform.yml"
+
   pull_request:
     branches:
       - main
@@ -16,6 +17,7 @@ on:
       - "environments/prod/**"
       - "modules/**"
       - ".github/workflows/terraform.yml"
+
   workflow_dispatch:
 
 permissions:
@@ -25,6 +27,7 @@ permissions:
 jobs:
   terraform:
     runs-on: ubuntu-latest
+
     defaults:
       run:
         working-directory: environments/prod
@@ -52,9 +55,4 @@ jobs:
         run: terraform validate
 
       - name: Terraform plan
-        if: github.ref_name == 'feature/pipeline' || github.event_name == 'pull_request'
-        run: terraform plan -out=tfplan
-
-      - name: Terraform apply
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        run: terraform apply -auto-approve
+        run: terraform plan -input=false
