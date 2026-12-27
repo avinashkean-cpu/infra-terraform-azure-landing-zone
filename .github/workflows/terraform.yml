@@ -1,5 +1,4 @@
 name: Terraform
-
 on:
   push:
     branches:
@@ -26,7 +25,7 @@ permissions:
 
 jobs:
   terraform:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     defaults:
       run:
